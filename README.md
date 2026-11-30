@@ -36,6 +36,10 @@ no database and no auth — every action is a `mailto:` or an outbound link.
 | `/games/slime-rush/privacy` | Privacy Policy — the store Privacy Policy URL |
 | `/games/slime-rush/terms` | Terms of Use — the App Store Licence Agreement |
 | `/games/slime-rush/support` | Support — the store Support URL |
+| `/games/midnight-prowler` | Midnight Prowler — the store Marketing URL |
+| `/games/midnight-prowler/privacy` | Privacy Policy — the store Privacy Policy URL |
+| `/games/midnight-prowler/terms` | Terms of Use — the App Store Licence Agreement |
+| `/games/midnight-prowler/support` | Support — the store Support URL |
 
 Plus generated `sitemap.xml`, `robots.txt`, `icon.svg` and `opengraph-image`.
 
@@ -71,15 +75,30 @@ render literally.
 
 Each game has a `docs/<slug>-store-listing.md` holding the copy and the
 declarations to paste into App Store Connect and the Play Console, with the
-field limits checked. **The two games declare different things, and the files
-are not interchangeable:** Kick Off 2 is fully offline with a crash/performance
-SDK and no ads; Slime Rush carries a third-party ad SDK, which adds advertising
-identifiers, App Tracking Transparency, an EEA/UK consent flow, a "shared"
-column on Play's Data Safety form and a "contains ads" listing label. Slime
-Rush's file also lists the build work its published policy assumes — naming the
-ad networks, a consent-reset control, the ATT prompt, the `AD_ID` permission and
-an age-capped ad content rating. If a build changes, the policy and that store's
+field limits checked. **All three games declare different things, and the files
+are not interchangeable** — copying one game's answers onto another is the
+fastest way to a rejection:
+
+| | Kick Off 2 | Slime Rush | Midnight Prowler |
+| --- | --- | --- | --- |
+| Diagnostics | Crash + performance SDK | Crash + performance SDK | **None at all** |
+| Advertising | None | Third-party ad SDK | None |
+| Apple App Privacy | Diagnostics, Usage Data | + Identifiers, *used to track* | **Data Not Collected** |
+| Play Data Safety | Collected, not shared | Collected **and shared** | **No data collected** |
+| Network | None | Ads only | **Local Wi-Fi only, device to device** |
+
+Slime Rush's file lists the build work its policy assumes (naming the ad
+networks, a consent-reset control, the ATT prompt, the `AD_ID` permission, an
+age-capped ad content rating). Midnight Prowler's lists its own
+(`NSLocalNetworkUsageDescription` and `NSBonjourServices`, the *absence* of
+`AD_ID` in the merged manifest, Unity hardware statistics off in the shipped
+player, and a privacy manifest), plus the two facts nobody has settled yet — its
+age rating and its price. If a build changes, the policy and that store's
 declarations change together.
+
+Policy dates are per game. `POLICY_EFFECTIVE_DATE` is the shared default, and a
+game that went up on its own day sets `policyDate` on its record, because a
+reviewer compares the date on the page against the submission.
 
 ## Develop
 
@@ -187,14 +206,17 @@ Carried over from the handoff, unchanged:
 - Copy beyond the supplied facts (capability descriptions, product narratives,
   the Medico Nexus roadmap) was written for the design and should be confirmed
   before launch. The Medico Nexus roadmap stages are illustrative.
-- Neither game has screenshots in either store listing yet, and the company
-  still has no site-wide privacy policy, terms or cookie handling — the
-  documents that exist cover the two games only.
-- Both games' copy was written for these pages and should be confirmed against
-  the shipped builds before the listings go live.
+- No game has screenshots in any store listing yet, and the company still has
+  no site-wide privacy policy, terms or cookie handling — the documents that
+  exist cover the three games only.
+- Every game's copy was written for these pages and should be confirmed against
+  the shipped build before the listings go live.
 - Slime Rush's privacy policy names no ad network and promises a consent-reset
   control in the game's settings. Both have to be made true before submission;
   `docs/slime-rush-store-listing.md` lists them.
+- Midnight Prowler has no age rating and no price. The site says "Not yet
+  rated" and shows no price row rather than guessing either, since both go on
+  a store form that would then contradict the page.
 - `NEXT_PUBLIC_SITE_URL` sets the canonical origin for metadata, the sitemap and
   `robots.txt` (see `lib/site.ts`). Unset, it falls back to the deployment's own
   production URL on Vercel, then to `https://astradite.com`. In production that

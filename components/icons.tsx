@@ -244,3 +244,43 @@ export function SpeedIcon(props: IconProps) {
     </Feature>
   )
 }
+
+/* --- Midnight Prowler ----------------------------------------------------- */
+
+export function CarIcon(props: IconProps) {
+  return (
+    <Feature {...props}>
+      <path d="M3.5 16.5v-2.2c0-.6.2-1.1.5-1.6l2.2-3.3c.4-.6 1-.9 1.7-.9h8.2c.7 0 1.3.3 1.7.9l2.2 3.3c.3.5.5 1 .5 1.6v2.2a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z" />
+      <path d="M4.6 12.8h14.8M7 18v1.5M17 18v1.5" />
+    </Feature>
+  )
+}
+
+export function SirenIcon(props: IconProps) {
+  return (
+    <Feature {...props}>
+      <path d="M8 11a4 4 0 0 1 8 0v3.5H8z" />
+      <path d="M6 18h12M7.5 14.5h9" />
+      <path d="M12 4v2M5.6 6.1l1.4 1.4M18.4 6.1L17 7.5" />
+    </Feature>
+  )
+}
+
+export function WifiLocalIcon(props: IconProps) {
+  return (
+    <Feature {...props}>
+      <path d="M5.6 10.4a9 9 0 0 1 12.8 0M8.4 13.4a5 5 0 0 1 7.2 0" />
+      <circle cx="12" cy="17.2" r="1.3" />
+      <path d="M2.6 7.2A13 13 0 0 1 8 4.2M21.4 7.2A13 13 0 0 0 16 4.2" />
+    </Feature>
+  )
+}
+
+export function CameraIcon(props: IconProps) {
+  return (
+    <Feature {...props}>
+      <path d="M3.5 8.5h3.3l1.4-2h7.6l1.4 2h3.3a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z" />
+      <circle cx="12" cy="13.5" r="3.4" />
+    </Feature>
+  )
+}

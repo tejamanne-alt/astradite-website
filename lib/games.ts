@@ -1,6 +1,6 @@
 import { CONTACT_EMAIL } from '@/lib/products'
 
-export type GameSlug = 'kick-off-2' | 'slime-rush'
+export type GameSlug = 'kick-off-2' | 'slime-rush' | 'midnight-prowler'
 
 /**
  * A store listing. `href` stays undefined until the listing is actually
@@ -31,12 +31,28 @@ export type GameSummary = {
   description: string
   /**
    * The game's own brand colour, used for its name the way a product's is.
-   * Both clear the palette's 4.9:1 floor on black by a wide margin — Kick Off
-   * 2's pitch green at 11.4:1, Slime Rush's violet at 7.9:1 — and they are
-   * deliberately different hues, because the catalogue shows them side by
-   * side and two greens would read as one. Re-check any replacement.
+   * All three clear the palette's 4.9:1 floor on black by a wide margin —
+   * Kick Off 2's pitch green at 11.4:1, Slime Rush's violet at 7.9:1,
+   * Midnight Prowler's sodium amber at 11.0:1 — and they are deliberately
+   * different hues, because the catalogue shows them one under another and
+   * two of a hue would read as one. Re-check any replacement.
    */
   accent: string
+  /**
+   * schema.org's `operatingSystem` / `gamePlatform`, which are not the same
+   * list for every game: Midnight Prowler also ships for iPad and Mac. Kept
+   * separate from the human-readable `platforms` string above because one is
+   * read by a crawler and the other by a person.
+   */
+  operatingSystems: string[]
+  /** schema.org GamePlayMode values. Local-only multiplayer still counts. */
+  playModes: ('SinglePlayer' | 'MultiPlayer' | 'CoOp')[]
+  /**
+   * The date this game's three documents carry. Defaults to the shared
+   * POLICY_EFFECTIVE_DATE; set it when a game's policy goes up on its own day,
+   * because a reviewer compares the date on the page against the submission.
+   */
+  policyDate?: string
   stores: StoreListing[]
   /**
    * The facts a store listing asks for, in the stores' own vocabulary. They
@@ -69,6 +85,8 @@ export const games: GameSummary[] = [
     description:
       'Football games got heavier every year — squads, contracts, three menus between you and the ball. Kick Off 2 goes the other way: a match starts on one tap, lasts about as long as a bus stop, and runs entirely on the phone in your hand.',
     accent: '#36D97B',
+    operatingSystems: ['iOS', 'Android'],
+    playModes: ['SinglePlayer'],
     stores: [
       {
         id: 'app-store',
@@ -110,6 +128,8 @@ export const games: GameSummary[] = [
     description:
       'Every runner wants you back tomorrow — a streak to protect, a chest on a timer, a bonus for logging in. Slime Rush only wants the next thirty seconds: one slime, one lane, a floor that keeps disappearing, and a number you were beating yesterday.',
     accent: '#C084FC',
+    operatingSystems: ['iOS', 'Android'],
+    playModes: ['SinglePlayer'],
     stores: [
       {
         id: 'app-store',
@@ -140,6 +160,60 @@ export const games: GameSummary[] = [
       { label: 'CONNECTION REQUIRED', value: 'Only to serve ads' },
     ],
   },
+  {
+    slug: 'midnight-prowler',
+    ordinal: '03',
+    name: 'Midnight Prowler',
+    tagline: 'Lose them before the ink dries.',
+    href: '/games/midnight-prowler',
+    status: 'coming-soon',
+    statusLabel: 'COMING SOON',
+    genre: 'Arcade racing',
+    platforms: 'iOS · iPadOS · macOS · Android',
+    // Deliberately not "4+ / Everyone". The questionnaire has not been
+    // answered yet, and the content rating is a separate question from the
+    // policy's "not directed at under-13s", which is about who the game is
+    // aimed at rather than what is in it. Guessing one here would put a
+    // number on the public page that the store form might contradict.
+    rating: 'Not yet rated',
+    description:
+      'Racing games kept growing a garage — liveries, tuning trees, a currency to buy them with. Midnight Prowler keeps the part you came for: empty night streets, a car that slides, and a cruiser closing in, drawn like a page torn out of a comic.',
+    accent: '#FFA94D',
+    operatingSystems: ['iOS', 'iPadOS', 'macOS', 'Android'],
+    // Local-network races, but multiplayer all the same, and a crawler has no
+    // vocabulary for the difference.
+    playModes: ['SinglePlayer', 'MultiPlayer'],
+    policyDate: '30 November 2026',
+    stores: [
+      {
+        id: 'app-store',
+        store: 'App Store',
+        label: 'Download on the App Store',
+        // In TestFlight. href: 'https://apps.apple.com/app/id<app store id>',
+        statusLabel: 'TestFlight',
+      },
+      {
+        id: 'play-store',
+        store: 'Google Play',
+        label: 'Get it on Google Play',
+        // Internal testing.
+        // href: 'https://play.google.com/store/apps/details?id=com.astradite.midnightprowler',
+        statusLabel: 'Internal testing',
+      },
+    ],
+    facts: [
+      { label: 'GENRE', value: 'Arcade racing' },
+      { label: 'PLATFORMS', value: 'iPhone · iPad · Mac · Android' },
+      { label: 'AGE RATING', value: 'Not yet rated' },
+      { label: 'IN-APP PURCHASES', value: 'None' },
+      { label: 'ADVERTISING', value: 'None' },
+      { label: 'ACCOUNT REQUIRED', value: 'No' },
+      // The whole point of this game's policy, so it goes in the table rather
+      // than only in the prose.
+      { label: 'DATA COLLECTED', value: 'None' },
+      { label: 'MULTIPLAYER', value: 'Local Wi-Fi only' },
+    ],
+  },
 ]
 
 export function gameBySlug(slug: GameSlug): GameSummary {
@@ -147,6 +221,9 @@ export function gameBySlug(slug: GameSlug): GameSummary {
   if (!game) throw new Error(`Unknown game slug: ${slug}`)
   return game
 }
+
+/** Both stores' application id for Midnight Prowler. */
+export const MIDNIGHT_PROWLER_BUNDLE_ID = 'com.astradite.midnightprowler'
 
 /** Apple's App Store id, exposed for the submission checklist and App Store links. */
 export const KICK_OFF_2_APP_STORE_ID = KICK_OFF_2_APP_STORE

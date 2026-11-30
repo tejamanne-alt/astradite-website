@@ -450,3 +450,28 @@
   width: 100%;
   height: auto;
 }
+
+/* --- Midnight Prowler ----------------------------------------------------- */
+
+/* The game's own sodium amber, kept in one place so the mockup and the page's
+   accent cannot drift apart. */
+.chasePhone {
+  --sodium: #ffa94d;
+}
+
+.street {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 14px;
+  /* A streetlight's pool of light at the top of the frame, falling off into
+     the page's own surface. Kept far below the text contrast floor so nothing
+     in it reads as a foreground colour. */
+  background:
+    radial-gradient(110% 80% at 50% 0%, rgba(255, 169, 77, 0.12), rgba(255, 169, 77, 0) 68%),
+    var(--bg);
+}
+
+.streetSvg {
+  width: 100%;
+  height: auto;
+}
