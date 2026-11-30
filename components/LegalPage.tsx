@@ -71,7 +71,7 @@ function Block({ block }: { block: LegalBlock }) {
 
 export default function LegalPage({ data }: { data: LegalPageData }) {
   const game = gameBySlug(data.slug)
-  const updated = data.updated ?? POLICY_EFFECTIVE_DATE
+  const updated = data.updated ?? game.policyDate ?? POLICY_EFFECTIVE_DATE
 
   const related = [
     { href: `${game.href}/privacy`, label: 'Privacy Policy' },

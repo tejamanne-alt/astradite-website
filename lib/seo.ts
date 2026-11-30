@@ -161,9 +161,11 @@ export function gameNodes(
       description,
       applicationCategory: 'GameApplication',
       genre: game.genre,
-      operatingSystem: 'iOS, Android',
-      gamePlatform: ['iOS', 'Android'],
-      playMode: 'SinglePlayer',
+      // Per-game: not every title ships to the same set of platforms, and a
+      // game with local-network races is still MultiPlayer to a crawler.
+      operatingSystem: game.operatingSystems.join(', '),
+      gamePlatform: game.operatingSystems,
+      playMode: game.playModes,
       publisher: { '@id': ORGANIZATION_ID },
       author: { '@id': ORGANIZATION_ID },
       ...(storeUrls.length > 0 ? { sameAs: storeUrls } : {}),
