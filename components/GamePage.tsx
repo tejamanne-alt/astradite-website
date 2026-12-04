@@ -232,8 +232,8 @@ export default function GamePage({ data }: { data: GamePageData }) {
               <div className="eyebrow">Support &amp; legal</div>
               <h2 className={`h2 ${styles.sectionHead}`}>Everything in writing.</h2>
               <p className={styles.sectionLede}>
-                The three documents both stores ask for, kept at stable URLs so a listing never
-                points at a dead page.
+                The three documents a store listing asks for, kept at stable URLs so a
+                listing never points at a dead page.
               </p>
             </Reveal>
 

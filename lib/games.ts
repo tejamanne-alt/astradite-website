@@ -164,12 +164,22 @@ export const games: GameSummary[] = [
     slug: 'midnight-prowler',
     ordinal: '03',
     name: 'Midnight Prowler',
-    tagline: 'Lose them before the ink dries.',
-    href: '/games/midnight-prowler',
+    tagline:
+      'Every frame is a page of a printed comic, and the harder you drive, the worse the printing gets.',
+    // At the site root rather than under /games, because this is the address
+    // given to App Store Connect and a store listing's URLs are the ones
+    // people copy, paste and read aloud. /games/midnight-prowler redirects
+    // here (see next.config.ts) so the four weeks it was live are not lost.
+    href: '/midnight-prowler',
     status: 'coming-soon',
-    statusLabel: 'COMING SOON',
+    // Not "COMING SOON" like the other two. This game's pages are the ones an
+    // App Store reviewer opens, and a badge that reads like a placeholder on
+    // the page a submission points at invites the question of whether the page
+    // is finished. "IN TESTFLIGHT" says the same thing about the release and
+    // matches the store card below.
+    statusLabel: 'IN TESTFLIGHT',
     genre: 'Arcade racing',
-    platforms: 'iOS · iPadOS · macOS · Android',
+    platforms: 'iPhone · iPad · Mac',
     // Deliberately not "4+ / Everyone". The questionnaire has not been
     // answered yet, and the content rating is a separate question from the
     // policy's "not directed at under-13s", which is about who the game is
@@ -179,11 +189,15 @@ export const games: GameSummary[] = [
     description:
       'Racing games kept growing a garage — liveries, tuning trees, a currency to buy them with. Midnight Prowler keeps the part you came for: empty night streets, a car that slides, and a cruiser closing in, drawn like a page torn out of a comic.',
     accent: '#FFA94D',
-    operatingSystems: ['iOS', 'iPadOS', 'macOS', 'Android'],
+    // Apple platforms only. Everything published for this game — the page,
+    // the policy, the support answers, this node's structured data — is read
+    // by an App Store reviewer, and Apple rejects a listing whose marketing
+    // names a competing platform. Nothing here claims an Android build.
+    operatingSystems: ['iOS', 'iPadOS', 'macOS'],
     // Local-network races, but multiplayer all the same, and a crawler has no
     // vocabulary for the difference.
     playModes: ['SinglePlayer', 'MultiPlayer'],
-    policyDate: '30 November 2026',
+    policyDate: '4 December 2026',
     stores: [
       {
         id: 'app-store',
@@ -192,18 +206,10 @@ export const games: GameSummary[] = [
         // In TestFlight. href: 'https://apps.apple.com/app/id<app store id>',
         statusLabel: 'TestFlight',
       },
-      {
-        id: 'play-store',
-        store: 'Google Play',
-        label: 'Get it on Google Play',
-        // Internal testing.
-        // href: 'https://play.google.com/store/apps/details?id=com.astradite.midnightprowler',
-        statusLabel: 'Internal testing',
-      },
     ],
     facts: [
       { label: 'GENRE', value: 'Arcade racing' },
-      { label: 'PLATFORMS', value: 'iPhone · iPad · Mac · Android' },
+      { label: 'PLATFORMS', value: 'iPhone · iPad · Mac' },
       { label: 'AGE RATING', value: 'Not yet rated' },
       { label: 'IN-APP PURCHASES', value: 'None' },
       { label: 'ADVERTISING', value: 'None' },
@@ -222,7 +228,7 @@ export function gameBySlug(slug: GameSlug): GameSummary {
   return game
 }
 
-/** Both stores' application id for Midnight Prowler. */
+/** Midnight Prowler's application id. */
 export const MIDNIGHT_PROWLER_BUNDLE_ID = 'com.astradite.midnightprowler'
 
 /** Apple's App Store id, exposed for the submission checklist and App Store links. */

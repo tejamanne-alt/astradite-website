@@ -7,7 +7,7 @@ import { gameMetadata } from '@/lib/seo'
 
 /** Kept under ~160 characters so a search result does not truncate it. */
 const SEO_DESCRIPTION =
-  'Midnight Prowler is a comic-print arcade street racer for iPhone, iPad, Mac and Android: night streets, a car that slides, and the police on your tail.'
+  'Midnight Prowler is a comic-print arcade street racer for iPhone, iPad and Mac: night streets, a car that slides, and the police on your tail.'
 
 export const metadata: Metadata = gameMetadata('midnight-prowler', SEO_DESCRIPTION)
 
@@ -79,7 +79,7 @@ const data: GamePageData = {
   stores: {
     eyebrow: 'Where to get it',
     title: 'In testing, not yet on the shelves.',
-    lede: 'Midnight Prowler is in TestFlight on Apple platforms and internal testing on Google Play. Nothing links out yet, because a store badge that goes nowhere helps no one — the links land here the day each listing is live.',
+    lede: 'Midnight Prowler is in TestFlight while the App Store listing is prepared. Nothing links out yet, because a store badge that goes nowhere helps no one — the link lands here the day the listing is live.',
   },
   closing: {
     title: 'Found a bug? Tell us.',
