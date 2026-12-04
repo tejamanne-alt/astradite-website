@@ -36,10 +36,14 @@ no database and no auth — every action is a `mailto:` or an outbound link.
 | `/games/slime-rush/privacy` | Privacy Policy — the store Privacy Policy URL |
 | `/games/slime-rush/terms` | Terms of Use — the App Store Licence Agreement |
 | `/games/slime-rush/support` | Support — the store Support URL |
-| `/games/midnight-prowler` | Midnight Prowler — the store Marketing URL |
-| `/games/midnight-prowler/privacy` | Privacy Policy — the store Privacy Policy URL |
-| `/games/midnight-prowler/terms` | Terms of Use — the App Store Licence Agreement |
-| `/games/midnight-prowler/support` | Support — the store Support URL |
+| `/midnight-prowler` | Midnight Prowler — the App Store Marketing URL |
+| `/midnight-prowler/privacy` | Privacy Policy — the App Store Privacy Policy URL |
+| `/midnight-prowler/terms` | Terms of Use — the App Store Licence Agreement |
+| `/midnight-prowler/support` | Support — the App Store Support URL |
+
+Midnight Prowler sits at the site root rather than under `/games`, because
+those are the addresses given to App Store Connect. The `/games/midnight-prowler`
+paths it used until 4 December 308-redirect to them (`next.config.ts`).
 
 Plus generated `sitemap.xml`, `robots.txt`, `icon.svg` and `opengraph-image`.
 
@@ -86,6 +90,7 @@ fastest way to a rejection:
 | Apple App Privacy | Diagnostics, Usage Data | + Identifiers, *used to track* | **Data Not Collected** |
 | Play Data Safety | Collected, not shared | Collected **and shared** | **No data collected** |
 | Network | None | Ads only | **Local Wi-Fi only, device to device** |
+| Stores named on the pages | Both | Both | **App Store only** |
 
 Slime Rush's file lists the build work its policy assumes (naming the ad
 networks, a consent-reset control, the ATT prompt, the `AD_ID` permission, an
@@ -217,6 +222,12 @@ Carried over from the handoff, unchanged:
 - Midnight Prowler has no age rating and no price. The site says "Not yet
   rated" and shows no price row rather than guessing either, since both go on
   a store form that would then contradict the page.
+- Midnight Prowler's pages are Apple-only, and its privacy policy and support
+  page are supplied copy reproduced word for word. Nothing on them names
+  Android, Google Play or another platform, because an App Store reviewer reads
+  them and Apple rejects marketing that points at a competing store. An Android
+  build would need its own policy page, or these would have to go back to
+  covering both; `docs/midnight-prowler-store-listing.md` says so at the top.
 - `NEXT_PUBLIC_SITE_URL` sets the canonical origin for metadata, the sitemap and
   `robots.txt` (see `lib/site.ts`). Unset, it falls back to the deployment's own
   production URL on Vercel, then to `https://astradite.com`. In production that

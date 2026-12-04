@@ -4,6 +4,16 @@ Everything App Store Connect and the Play Console ask for, in one place. The
 URLs below are live on this site; the copy is a draft to paste in and edit, not
 a finished decision.
 
+> **The published pages are Apple-only as of 4 December 2026.** The privacy
+> policy and support page carry supplied copy word for word, and nothing on
+> `/midnight-prowler`, its policy, its support page or its terms names Android,
+> Google Play or any other platform — Apple rejects a listing whose marketing
+> points at a competing store. The Play Console section below is kept for
+> whenever an Android build happens, but it cannot reuse these URLs as they
+> stand: it needs its own policy page, or these pages have to go back to
+> covering both. The old `/games/midnight-prowler/*` addresses 308-redirect
+> here (see `next.config.ts`).
+
 > **This is the strictest of the three games.** Midnight Prowler collects
 > nothing at all — no analytics, no crash reporting, no advertising, no
 > accounts — and Unity's own hardware statistics are off in every build. Its
@@ -32,13 +42,15 @@ form might contradict:
 
 | Field | Value |
 | --- | --- |
-| Marketing URL (App Store) | `https://www.astradite.com/games/midnight-prowler` |
-| Support URL (App Store) | `https://www.astradite.com/games/midnight-prowler/support` |
-| Privacy Policy URL (both stores) | `https://www.astradite.com/games/midnight-prowler/privacy` |
-| EULA / Licence Agreement (App Store) | `https://www.astradite.com/games/midnight-prowler/terms` |
-| Website (Play Console) | `https://www.astradite.com/games/midnight-prowler` |
-| Support email (both stores) | `contact@astradite.com` |
-| Application id (both stores) | `com.astradite.midnightprowler` |
+| Marketing URL (App Store) | `https://www.astradite.com/midnight-prowler` |
+| Support URL (App Store) | `https://www.astradite.com/midnight-prowler/support` |
+| Privacy Policy URL (App Store) | `https://www.astradite.com/midnight-prowler/privacy` |
+| EULA / Licence Agreement (App Store) | `https://www.astradite.com/midnight-prowler/terms` |
+| Support email | `contact@astradite.com` |
+| Application id | `com.astradite.midnightprowler` |
+
+The Play Console's Website and Privacy Policy fields are deliberately not
+listed: see the note at the top of this file.
 
 ## Build work this policy assumes
 
@@ -118,9 +130,9 @@ them.
 Midnight Prowler is made by Astradite Private Limited, a software product studio
 in Kurnool, India.
 
-Support: https://www.astradite.com/games/midnight-prowler/support
-Privacy: https://www.astradite.com/games/midnight-prowler/privacy
-Terms: https://www.astradite.com/games/midnight-prowler/terms
+Support: https://www.astradite.com/midnight-prowler/support
+Privacy: https://www.astradite.com/midnight-prowler/privacy
+Terms: https://www.astradite.com/midnight-prowler/terms
 ```
 
 **Copyright** — `2026 Astradite Private Limited`
@@ -148,6 +160,10 @@ Local Network prompt will find the answer.
 **Still outstanding:** screenshots for iPhone, iPad and Mac.
 
 ## Google Play Console
+
+> Held for a future Android build. The pages this site publishes for Midnight
+> Prowler are Apple-only, so none of them can be given to the Play Console as
+> they stand — see the note at the top.
 
 **App name** (30) — `Midnight Prowler`
 

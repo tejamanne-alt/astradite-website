@@ -11,7 +11,7 @@ const DESCRIPTION =
 export const metadata: Metadata = legalMetadata({
   title: 'Terms of Use',
   description: DESCRIPTION,
-  path: '/games/midnight-prowler/terms',
+  path: '/midnight-prowler/terms',
   subject: 'Midnight Prowler',
 })
 
@@ -33,7 +33,7 @@ const data: LegalPageData = {
       blocks: [
         {
           kind: 'p',
-          body: 'These Terms of Use (the "Terms") are an agreement between you and Astradite Private Limited, a company incorporated in India with its registered office at 1/22, Mamidalapadu, Kurnool — 518004, Andhra Pradesh ("Astradite", "we", "us"), governing the Midnight Prowler game for iPhone, iPad, Mac and Android, and any updates to it (the "Game").',
+          body: 'These Terms of Use (the "Terms") are an agreement between you and Astradite Private Limited, a company incorporated in India with its registered office at 1/22, Mamidalapadu, Kurnool — 518004, Andhra Pradesh ("Astradite", "we", "us"), governing the Midnight Prowler game for iPhone, iPad and Mac, and any updates to it (the "Game").',
         },
         {
           kind: 'p',
@@ -44,9 +44,8 @@ const data: LegalPageData = {
           body: (
             <>
               This agreement is between you and Astradite only. It is not an agreement with
-              Apple Inc. or with Google LLC, and neither of them is responsible for the Game or
-              its contents &mdash; although Apple has certain rights under it, set out in
-              section 10.
+              Apple Inc., and Apple is not responsible for the Game or its contents &mdash;
+              although Apple has certain rights under it, set out in section 10.
             </>
           ),
         },
@@ -62,7 +61,7 @@ const data: LegalPageData = {
         },
         {
           kind: 'p',
-          body: 'Where the Game is obtained through the App Store, that licence is further limited by Apple’s Usage Rules in the Apple Media Services Terms and Conditions — including the right to use it on any Apple-branded device you own or control, and as permitted by Family Sharing. Where it is obtained through Google Play, Google’s Terms of Service apply alongside these Terms. Where you received a pre-release build through TestFlight or Google Play testing, the relevant testing programme’s terms apply as well, and that build may be withdrawn or stop working at any time.',
+          body: 'Where the Game is obtained through the App Store, that licence is further limited by Apple’s Usage Rules in the Apple Media Services Terms and Conditions — including the right to use it on any Apple-branded device you own or control, and as permitted by Family Sharing. Where you received a pre-release build through TestFlight, that programme’s terms apply as well, and the build may be withdrawn or stop working at any time.',
         },
         {
           kind: 'p',
@@ -117,7 +116,7 @@ const data: LegalPageData = {
         },
         {
           kind: 'p',
-          body: 'Because we take no payment directly, refunds are not something we administer. Any refund request relating to a store transaction is handled by Apple or Google under their own policies.',
+          body: 'Because we take no payment directly, refunds are not something we administer. Any refund request relating to a store transaction is handled by Apple under its own policies.',
         },
       ],
     },
@@ -136,8 +135,8 @@ const data: LegalPageData = {
               That means the other people in a room are your responsibility and theirs, not
               ours. Only open or join a room on a network you trust, and remember that everyone
               else in it sees the driver name you chose. What a device sends during a race is
-              listed in section 4 of the{' '}
-              <Link href="/games/midnight-prowler/privacy">Privacy Policy</Link>.
+              listed in section 3 of the{' '}
+              <Link href="/midnight-prowler/privacy">Privacy Policy</Link>.
             </>
           ),
         },
@@ -220,7 +219,7 @@ const data: LegalPageData = {
                 <>
                   Astradite is solely responsible for providing any maintenance and support for
                   the Game, as described in these Terms and on the{' '}
-                  <Link href="/games/midnight-prowler/support">support page</Link>. Apple has no
+                  <Link href="/midnight-prowler/support">support page</Link>. Apple has no
                   obligation whatsoever to furnish any maintenance or support services.
                 </>
               ),
@@ -314,8 +313,8 @@ const data: LegalPageData = {
           kind: 'p',
           body: (
             <>
-              See also the <Link href="/games/midnight-prowler/privacy">Privacy Policy</Link>{' '}
-              and the <Link href="/games/midnight-prowler/support">support page</Link>.
+              See also the <Link href="/midnight-prowler/privacy">Privacy Policy</Link>{' '}
+              and the <Link href="/midnight-prowler/support">support page</Link>.
             </>
           ),
         },

@@ -34,6 +34,13 @@ export type LegalPageData = {
   /** e.g. "Privacy Policy". */
   title: string
   lede: string
+  /**
+   * The lede as markup, for when it has to carry a link — a support page's
+   * "email us at ..." is the whole point of the page and should be tappable.
+   * `lede` stays required even when this is set: it is the plain-text version
+   * the structured data and the store listing read, so the two cannot drift.
+   */
+  ledeNode?: ReactNode
   /** Shown under the title and matched to what the store submission declares. */
   updated?: string
   sections: LegalSection[]
@@ -96,7 +103,7 @@ export default function LegalPage({ data }: { data: LegalPageData }) {
           <div className="eyebrow">{game.name}</div>
           <h1 className={styles.title}>{data.title}</h1>
           <p className={`mono ${styles.updated}`}>Last updated {updated}</p>
-          <p className={styles.lede}>{data.lede}</p>
+          <p className={styles.lede}>{data.ledeNode ?? data.lede}</p>
         </div>
 
         {/* `.body` is the container; `.bodyGrid` is what responds to it. They
