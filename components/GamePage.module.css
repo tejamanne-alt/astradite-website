@@ -377,3 +377,14 @@
   margin-top: 8px;
   color: var(--body);
 }
+
+/* The closing line under a `highlights` grid: the supplied copy's own sign-off,
+   set as a statement rather than another card. */
+.outro {
+  margin-top: clamp(32px, 5vw, 56px);
+  max-width: 62ch;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.6;
+  color: var(--ink);
+  text-wrap: pretty;
+}

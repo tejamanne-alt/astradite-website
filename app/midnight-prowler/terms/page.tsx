@@ -33,7 +33,7 @@ const data: LegalPageData = {
       blocks: [
         {
           kind: 'p',
-          body: 'These Terms of Use (the "Terms") are an agreement between you and Astradite Private Limited, a company incorporated in India with its registered office at 1/22, Mamidalapadu, Kurnool — 518004, Andhra Pradesh ("Astradite", "we", "us"), governing the Midnight Prowler game for iPhone, iPad and Mac, and any updates to it (the "Game").',
+          body: 'These Terms of Use (the "Terms") are an agreement between you and Astradite Private Limited, a company incorporated in India with its registered office at 1/22, Mamidalapadu, Kurnool — 518004, Andhra Pradesh ("Astradite", "we", "us"), governing the Midnight Prowler game and any updates to it (the "Game").',
         },
         {
           kind: 'p',
@@ -45,7 +45,7 @@ const data: LegalPageData = {
             <>
               This agreement is between you and Astradite only. It is not an agreement with
               Apple Inc., and Apple is not responsible for the Game or its contents &mdash;
-              although Apple has certain rights under it, set out in section 10.
+              although Apple has certain rights under it, set out in section 11.
             </>
           ),
         },
@@ -82,7 +82,7 @@ const data: LegalPageData = {
             'Modify the Game, create derivative works from it, or run modified or unofficial copies.',
             'Remove, obscure or alter any proprietary notice, mark or credit in the Game.',
             'Use cheats, automation software, memory editors or any other method to interfere with how the Game runs — including interfering with another player’s device during a local race.',
-            'Choose a driver name that is unlawful, that impersonates someone else, or that is abusive, since other players on your network will see it.',
+            'Choose a driver name that is unlawful, that impersonates someone else, or that is abusive, since the other players in a room will see it, and people nearby or on your network who are looking for a room may see it too.',
             'Use the Game in any way that breaks applicable law.',
           ],
         },
@@ -94,7 +94,11 @@ const data: LegalPageData = {
       blocks: [
         {
           kind: 'p',
-          body: 'The Game — including its code, artwork, user interface, sound, music, name and logo — is the property of Astradite Private Limited and is protected by copyright, trade mark and other intellectual-property law. Nothing in these Terms transfers any of those rights to you, and all rights not expressly granted are reserved.',
+          body: 'The Game, including its code, artwork, user interface, sound, name and logo, is the property of Astradite Private Limited or its licensors and is protected by copyright, trade mark and other intellectual-property law. Nothing in these Terms transfers any of those rights to you, and all rights not expressly granted are reserved.',
+        },
+        {
+          kind: 'p',
+          body: 'The radio music, some of the sound recordings and the fonts belong to their own creators and are used under open licences, including Creative Commons Attribution 4.0 and the SIL Open Font License. The music and the recordings that need a credit are listed in the Game under SETTINGS > CREDITS. Those licences apply to that material, and nothing in these Terms limits the rights they give you.',
         },
         {
           kind: 'p',
@@ -112,11 +116,11 @@ const data: LegalPageData = {
       blocks: [
         {
           kind: 'p',
-          body: 'The Game contains no in-app purchases, no subscriptions, no virtual currency and no advertising. If that ever changes, the change will be described in the release notes of the version that introduces it and reflected on this page and in the Privacy Policy before it ships.',
+          body: 'The Game contains no in-app purchases, no subscriptions and no advertising. Ink, the money used inside the Game, is earned only by playing. It can’t be bought with or exchanged for real money, and it has no value outside the Game. If that ever changes, the change will be described in the release notes of the version that introduces it and reflected on this page and in the Privacy Policy before it ships.',
         },
         {
           kind: 'p',
-          body: 'Because we take no payment directly, refunds are not something we administer. Any refund request relating to a store transaction is handled by Apple under its own policies.',
+          body: 'Because we take no payment directly, refunds are not something we administer. Any refund request relating to a store transaction is handled by the store you got the Game from, under its own policies.',
         },
       ],
     },
@@ -126,16 +130,17 @@ const data: LegalPageData = {
       blocks: [
         {
           kind: 'p',
-          body: 'The Game’s multiplayer runs between devices on the same local network, with no server of ours in between. We do not host, moderate or record those races, and we cannot see them.',
+          body: 'The Game’s multiplayer runs directly between devices, either on the same Wi-Fi network or, on phones and tablets, over Bluetooth between devices near each other, with no server of ours in between. We do not host, moderate or record those races, and we cannot see them.',
         },
         {
           kind: 'p',
           body: (
             <>
               That means the other people in a room are your responsibility and theirs, not
-              ours. Only open or join a room on a network you trust, and remember that everyone
-              else in it sees the driver name you chose. What a device sends during a race is
-              listed in section 3 of the{' '}
+              ours. Only open or join a room with people you trust and, on Wi-Fi, on a network
+              you trust. Remember that everyone in the room sees the driver name you chose, and
+              that people nearby or on your network who are looking for a room may see it too.
+              What a device sends is listed in section 3 of the{' '}
               <Link href="/midnight-prowler/privacy">Privacy Policy</Link>.
             </>
           ),

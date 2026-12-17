@@ -49,8 +49,8 @@ const data: LegalPageData = {
             <>
               Nothing. The game has no accounts, no ads, no purchases and no analytics, and it
               never sends anything to us or to anyone working for us. It doesn’t use your
-              location, camera, microphone, contacts or photo library, and it doesn’t track you
-              across other apps or websites.
+              location (see the note on older phones in section 3), camera, microphone, contacts
+              or photo library, and it doesn’t track you across other apps or websites.
             </>
           ),
         },
@@ -86,19 +86,27 @@ const data: LegalPageData = {
       blocks: [
         {
           kind: 'p',
-          body: (
-            <>
-              Multiplayer works only between devices on the same Wi-Fi network. When you host or
-              join a room, your device sends the other players’ devices your driver name, your car
-              and how it’s built, where your car is, and the game’s version, so they can see you
-              drive. A room’s host also answers other devices on the same network that are looking
-              for rooms, with its driver name, its kind of device and the game’s version. This goes
-              straight between the devices on your network. It doesn’t go through the internet or
-              to us, and nothing is kept once the room closes. On an iPhone, iPad or Mac the game
-              asks for Local Network access for this, and you can turn it off in your device’s
-              settings.
-            </>
-          ),
+          body: 'Multiplayer works only between devices on the same Wi-Fi network, or between phones and tablets near each other over Bluetooth.',
+        },
+        {
+          kind: 'p',
+          body: 'When you host or join a room, your device sends the other players’ devices your driver name, your car and how it’s built, where your car is, and the game’s version, so they can see you drive.',
+        },
+        {
+          kind: 'p',
+          body: 'On Wi-Fi, a room’s host also answers other devices on the same network that are looking for rooms, with its driver name, its kind of device and the game’s version. Over Bluetooth, while the room is open, devices nearby can see that it’s there: the room, how many are in it and, from some phones, the host’s driver name.',
+        },
+        {
+          kind: 'p',
+          body: 'All of this goes straight between the devices. It doesn’t go through the internet or to us, and nothing is kept once the room closes.',
+        },
+        {
+          kind: 'p',
+          body: 'The game asks for Bluetooth (some phones call it “nearby devices”) the first time you open LOCAL PLAY > BLUETOOTH. On an iPhone, iPad or Mac it asks for Local Network access the first time you open LOCAL PLAY > WI-FI. You can turn either off in your device’s settings, and the other way still works.',
+        },
+        {
+          kind: 'p',
+          body: 'On some older phones, the system calls permission to look for Bluetooth devices “location”, because a Bluetooth scan could in principle be used to work out where you are. The game asks for it only to find friends’ rooms. It never reads or keeps your location.',
         },
       ],
     },
