@@ -187,7 +187,7 @@ export const games: GameSummary[] = [
     // number on the public page that the store form might contradict.
     rating: 'Not yet rated',
     description:
-      'Racing games kept growing a garage — liveries, tuning trees, a currency to buy them with. Midnight Prowler keeps the part you came for: empty night streets, a car that slides, and a cruiser closing in, drawn like a page torn out of a comic.',
+      'Pressworks is an island city that runs on paper. You’re its best driver, and you can’t read a word of it. Take the jobs nobody else will, outrun the Censors, and drive the island by heart.',
     accent: '#FFA94D',
     // Apple platforms only. Everything published for this game — the page,
     // the policy, the support answers, this node's structured data — is read
@@ -197,7 +197,7 @@ export const games: GameSummary[] = [
     // Local-network races, but multiplayer all the same, and a crawler has no
     // vocabulary for the difference.
     playModes: ['SinglePlayer', 'MultiPlayer'],
-    policyDate: '4 December 2026',
+    policyDate: '17 December 2026',
     stores: [
       {
         id: 'app-store',
@@ -217,7 +217,7 @@ export const games: GameSummary[] = [
       // The whole point of this game's policy, so it goes in the table rather
       // than only in the prose.
       { label: 'DATA COLLECTED', value: 'None' },
-      { label: 'MULTIPLAYER', value: 'Local Wi-Fi only' },
+      { label: 'MULTIPLAYER', value: 'Up to 4 players, Wi-Fi or Bluetooth (Wi-Fi only on Mac)' },
     ],
   },
 ]

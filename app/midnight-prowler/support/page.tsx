@@ -52,7 +52,11 @@ const data: LegalPageData = {
             },
             {
               term: 'How do I play with friends?',
-              body: 'Everyone must be on the same Wi-Fi. Pick LOCAL PLAY on the main menu: one player picks HOST A ROOM, and the others see the room and join it. Allow Local Network access when your device asks.',
+              body: 'Two to four players, each on their own device, with no internet needed. Pick LOCAL PLAY on the main menu, then BLUETOOTH for phones and tablets near each other, or WI-FI for devices on the same Wi-Fi (a Mac has WI-FI only). One player picks HOST A ROOM, then CHOOSE A RACE. The others open the same entry, pick JOIN with the host’s name, then READY, and the host picks START. Allow Bluetooth or Local Network access when your device asks.',
+            },
+            {
+              term: 'Why can’t I see my friend’s room?',
+              body: 'Check that you both opened the same entry, BLUETOOTH or WI-FI, and that you both have the same version of the game. For BLUETOOTH, turn Bluetooth on and stay close together. For WI-FI, join the same network. Then check in your device’s settings that Midnight Prowler is allowed to use Bluetooth or the Local Network.',
             },
             {
               term: 'Where are my photos?',

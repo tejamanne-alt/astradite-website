@@ -19,18 +19,27 @@ export type GamePageData = {
   kicker: string
   /** SEO description, also the `description` on the structured-data node. */
   seoDescription: string
-  mockup: ReactNode
-  why: { eyebrow: string; title: string; paragraphs: string[] }
-  features: {
+  /** Omit for a game whose page leads on its own words rather than a drawing. */
+  mockup?: ReactNode
+  why?: { eyebrow: string; title: string; paragraphs: string[] }
+  features?: {
     eyebrow: string
     title: string
     cards: { icon: ReactNode; title: string; body: string }[]
   }
-  play: {
+  play?: {
     eyebrow: string
     title: string
     steps: { label: string; title: string; body: string }[]
   }
+  /**
+   * The alternative to `features`: the game's own list of what is in it, as
+   * supplied, with no section heading invented around it and no icons chosen
+   * for it. Rendered in the same grid, so the page still reads as this site.
+   */
+  highlights?: { title: string; body: string }[]
+  /** A closing line under `highlights`, when the supplied copy ends with one. */
+  outro?: string
   stores: { eyebrow: string; title: string; lede: string }
   closing: { title: string; note: string }
 }
@@ -101,75 +110,108 @@ export default function GamePage({ data }: { data: GamePageData }) {
               <p className={styles.heroTagline}>{game.tagline}</p>
               <p className={styles.heroBody}>{game.description}</p>
               <div className={styles.heroActions}>
-                <a href="#play" className="btn btn--primary">
-                  How it plays
-                  <ArrowRight />
-                </a>
-                <a href="#get" className="btn btn--secondary">
+                {data.play ? (
+                  <a href="#play" className="btn btn--primary">
+                    How it plays
+                    <ArrowRight />
+                  </a>
+                ) : null}
+                <a
+                  href="#get"
+                  className={`btn ${data.play ? 'btn--secondary' : 'btn--primary'}`}
+                >
                   Where to get it
+                  {data.play ? null : <ArrowRight />}
                 </a>
               </div>
             </div>
 
-            <div className={styles.mockupWrap}>{data.mockup}</div>
+            {data.mockup ? <div className={styles.mockupWrap}>{data.mockup}</div> : null}
           </div>
         </section>
 
         {/* Why ------------------------------------------------------------- */}
-        <section>
-          <div className={`shell sectionBody ${styles.split}`}>
-            <Reveal>
-              <div className="eyebrow">{data.why.eyebrow}</div>
-              <h2 className={`h2 ${styles.splitHead}`}>{data.why.title}</h2>
-            </Reveal>
-            <Reveal delay={100} className={styles.prose}>
-              {data.why.paragraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-              ))}
-            </Reveal>
-          </div>
-        </section>
+        {data.why ? (
+          <section>
+            <div className={`shell sectionBody ${styles.split}`}>
+              <Reveal>
+                <div className="eyebrow">{data.why.eyebrow}</div>
+                <h2 className={`h2 ${styles.splitHead}`}>{data.why.title}</h2>
+              </Reveal>
+              <Reveal delay={100} className={styles.prose}>
+                {data.why.paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                ))}
+              </Reveal>
+            </div>
+          </section>
+        ) : null}
 
         {/* What's in it ---------------------------------------------------- */}
-        <section id="features">
-          <div className="shell sectionBody">
-            <Reveal>
-              <div className="eyebrow">{data.features.eyebrow}</div>
-              <h2 className={`h2 ${styles.sectionHead}`}>{data.features.title}</h2>
-            </Reveal>
+        {data.features ? (
+          <section id="features">
+            <div className="shell sectionBody">
+              <Reveal>
+                <div className="eyebrow">{data.features.eyebrow}</div>
+                <h2 className={`h2 ${styles.sectionHead}`}>{data.features.title}</h2>
+              </Reveal>
 
-            <div className={styles.featureGrid}>
-              {data.features.cards.map((card, i) => (
-                <Reveal key={card.title} delay={i * 80}>
-                  {card.icon}
-                  <h3 className={styles.featureTitle}>{card.title}</h3>
-                  <p className="cardBody">{card.body}</p>
-                </Reveal>
-              ))}
+              <div className={styles.featureGrid}>
+                {data.features.cards.map((card, i) => (
+                  <Reveal key={card.title} delay={i * 80}>
+                    {card.icon}
+                    <h3 className={styles.featureTitle}>{card.title}</h3>
+                    <p className="cardBody">{card.body}</p>
+                  </Reveal>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        ) : null}
+
+        {/* Highlights ------------------------------------------------------ */}
+        {data.highlights ? (
+          <section id="features">
+            <div className="shell sectionBody">
+              <div className={styles.featureGrid}>
+                {data.highlights.map((item, i) => (
+                  <Reveal key={item.title} delay={(i % 4) * 80}>
+                    <h3 className={styles.featureTitle}>{item.title}</h3>
+                    <p className="cardBody">{item.body}</p>
+                  </Reveal>
+                ))}
+              </div>
+              {data.outro ? (
+                <Reveal>
+                  <p className={styles.outro}>{data.outro}</p>
+                </Reveal>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
 
         {/* How it plays ---------------------------------------------------- */}
-        <section id="play">
-          <div className="shell sectionBody">
-            <Reveal>
-              <div className="eyebrow">{data.play.eyebrow}</div>
-              <h2 className="h2">{data.play.title}</h2>
-            </Reveal>
+        {data.play ? (
+          <section id="play">
+            <div className="shell sectionBody">
+              <Reveal>
+                <div className="eyebrow">{data.play.eyebrow}</div>
+                <h2 className="h2">{data.play.title}</h2>
+              </Reveal>
 
-            <ol className={styles.track}>
-              {data.play.steps.map((step, i) => (
-                <Reveal as="li" key={step.title} delay={i * 80}>
-                  <div className={styles.rule} aria-hidden="true" />
-                  <div className={`mono ${styles.trackLabel}`}>{step.label}</div>
-                  <h3 className={styles.trackTitle}>{step.title}</h3>
-                  <p className={styles.trackBody}>{step.body}</p>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-        </section>
+              <ol className={styles.track}>
+                {data.play.steps.map((step, i) => (
+                  <Reveal as="li" key={step.title} delay={i * 80}>
+                    <div className={styles.rule} aria-hidden="true" />
+                    <div className={`mono ${styles.trackLabel}`}>{step.label}</div>
+                    <h3 className={styles.trackTitle}>{step.title}</h3>
+                    <p className={styles.trackBody}>{step.body}</p>
+                  </Reveal>
+                ))}
+              </ol>
+            </div>
+          </section>
+        ) : null}
 
         {/* Where to get it ------------------------------------------------- */}
         <section id="get">
