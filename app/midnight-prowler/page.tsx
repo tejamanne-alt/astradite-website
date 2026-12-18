@@ -60,7 +60,7 @@ const data: GamePageData = {
     },
     {
       title: 'PLAY WITH FRIENDS',
-      body: 'Up to four players, with phones nearby over Bluetooth or on the same Wi-Fi. The host picks from sprints, circuits, Road Rage and Keep Away. No account and no internet needed.',
+      body: 'Up to four players, with phones nearby over Bluetooth or on the same Wi-Fi. The host picks from sprints, circuits, Road Rage, Keep Away and a demolition derby. No account and no internet needed.',
     },
     {
       title: 'YOUR WAY TO PLAY',
